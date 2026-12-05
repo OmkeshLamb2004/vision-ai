@@ -1,0 +1,24 @@
+# VISION AI API Reference (`/api/v1`)
+
+- `GET /api/v1/videos` — List recordings
+- `POST /api/v1/videos?name=...&project=...` — Upload MP4/WebM recording (raw stream, max 1 GB)
+- `POST /api/v1/example` — Load bundled demo video
+- `GET /api/v1/videos/{id}` — Full video detail (`segments`, `speaker_segments`, `frames`, `scenes`, `clips`, `reels`)
+- `PATCH /api/v1/videos/{id}` — Update `name`, `project`, `tags`
+- `DELETE /api/v1/videos/{id}` — Delete recording, indexes, and files
+- `GET /api/v1/videos/{id}/media` — Range-capable video stream
+- `GET /api/v1/videos/{id}/frames/{time_ms}` — Sampled frame JPEG
+- `GET /api/v1/videos/{id}/frames/{time_ms}/similar` — Visually similar frames
+- `POST /api/v1/search` — Global/video search (`source`: `all | multimodal | speech | screen | visual`)
+- `GET /api/v1/videos/{id}/insights` — Chapters, highlights, summaries, entities, action items, analytics
+- `PUT /api/v1/videos/{id}/chapters` — Save edited chapters
+- `PUT /api/v1/videos/{id}/transcript` — Save edited transcript and refresh embeddings
+- `POST /api/v1/videos/{id}/translate` — Accepts `{"language": "Hindi"}` for a ready recording with up to 100 cues. A complete translation includes timestamped `segments` and UTF-8 subtitle strings in `subtitle_files.srt` and `subtitle_files.vtt`. For unavailable translations the response includes the source segments and a message. Empty transcripts and unavailable translations return an empty `subtitle_files` object.
+- `GET /api/v1/videos/{id}/exports/{fmt}` — Export `vtt | srt | txt | json | md`
+- `POST /api/v1/videos/{id}/clips` — Render clip (`16:9 | 9:16 | 1:1`, optional `burn_captions`)
+- `POST /api/v1/videos/{id}/reels` — Assemble multi-clip highlight reel
+- `GET /api/v1/jobs`, `GET /api/v1/jobs/{id}/events`, `POST /api/v1/jobs/{id}/retry`, `POST /api/v1/jobs/{id}/cancel`
+- `POST /api/v1/copilot/query` — Execute stateful AI Copilot run
+- `POST /api/v1/agent-runs/{id}/approve` — Approve or reject proposed FFmpeg clip/reel action
+- `GET /api/v1/analytics/overview` — Workspace analytics summary
+- `GET /api/v1/settings`, `PUT /api/v1/settings` — Workspace preferences and LLM status

@@ -1,0 +1,19 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: infrastructure/docker/Dockerfile.backend
+    ports:
+      - "8765:8765"
+    environment:
+      - VISION_DATA_DIR=/data/.vision
+      - VISION_WHISPER_MODEL=${VISION_WHISPER_MODEL:-small}
+      - VISION_LLM_PROVIDER=${VISION_LLM_PROVIDER:-auto}
+      - VISION_LLM_MODEL=${VISION_LLM_MODEL:-gpt-4o-mini}
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
+      - GEMINI_API_KEY=${GEMINI_API_KEY:-}
+    volumes:
+      - vision_data:/data/.vision
+
+volumes:
+  vision_data:
